@@ -14,6 +14,7 @@ import {
   Mail,
   Menu,
   Pencil,
+  Phone,
   Plus,
   Save,
   Trash2,
@@ -561,12 +562,12 @@ function OwnerEditor({
 
         <details>
           <summary>Contact</summary>
-          {(['heading', 'note', 'email', 'linkedin', 'github', 'resume'] as const).map((key) => (
+          {(['heading', 'note', 'email', 'phone', 'linkedin', 'github', 'resume'] as const).map((key) => (
             <Field
               key={key}
-              label={key[0].toUpperCase() + key.slice(1)}
+              label={key === 'phone' ? 'Phone number (optional, leave empty to hide)' : key[0].toUpperCase() + key.slice(1)}
               multiline={key === 'note'}
-              value={content.contact[key]}
+              value={content.contact[key] ?? ''}
               onChange={(value) => updateContact(key, value)}
             />
           ))}
@@ -850,6 +851,9 @@ export function PortfolioPage() {
           <p>{content.contact.note}</p>
           <div className="contact-actions">
             <a className="contact-primary" href={`mailto:${content.contact.email}`}><Mail size={18} /> Email me</a>
+            {content.contact.phone?.trim() && (
+              <a href={`tel:${content.contact.phone.replace(/[^\d+]/g, '')}`}><Phone size={18} /> {content.contact.phone.trim()}</a>
+            )}
             <a href={content.contact.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} /> LinkedIn</a>
             {content.contact.github && <a href={content.contact.github} target="_blank" rel="noreferrer"><Github size={18} /> GitHub</a>}
             <a href={content.contact.resume} download><Download size={18} /> Résumé</a>

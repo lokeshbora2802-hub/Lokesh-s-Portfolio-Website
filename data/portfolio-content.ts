@@ -72,6 +72,8 @@ export type PortfolioContent = {
     email: string;
     linkedin: string;
     github: string;
+    /** Optional. Shown in the contact section when filled in. */
+    phone?: string;
     resume: string;
   };
 };
